@@ -1,0 +1,210 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>도쿄 다이어리 1.29–2.1</title>
+<meta name="claude:search" content="3박4일 도쿄 여행용 모바일 올인원 페이지. 날짜별 동선과 지도 링크, 친구별 구매 체크리스트, 공통비 정산, 준비물과 티켓 확인을 한 화면에서 볼 수 있습니다.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f5f5fc;--card:#fff;--ink:#2b2a4a;--sub:#6f6e8f;--lav:#7566c9;--blue:#4a7fd4;--line:#e2e0f3}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#17162a;--card:#222139;--ink:#eeedfa;--sub:#a9a8c8;--lav:#a99cf0;--blue:#84adf0;--line:#3a3860}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#17162a;--card:#222139;--ink:#eeedfa;--sub:#a9a8c8;--lav:#a99cf0;--blue:#84adf0;--line:#3a3860}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Gowun Dodum",system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:16px 14px 90px}h1{font-size:24px;margin:4px 0}h2{font-size:17px;margin:18px 0 8px}
+small,.sub{color:var(--sub);font-size:13px}a{color:var(--blue)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;background:none;color:var(--sub);padding:14px 0}nav button.on{color:var(--lav);font-weight:700;box-shadow:inset 0 3px var(--lav)}
+.chips{display:flex;gap:6px;margin:12px 0}.chips button{flex:1}
+button,input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px;min-width:0}
+.chips .on,.go{background:var(--lav);border-color:var(--lav);color:var(--card)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0}
+.stop{display:grid;grid-template-columns:50px 1fr;gap:8px;border-bottom:1px dashed var(--line);padding:10px 0}.stop b:first-child{color:var(--lav)}
+.row{display:flex;gap:6px;align-items:center;margin:6px 0}.row input:not([type=checkbox]),.row span{flex:1}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--lav)}.done span{text-decoration:line-through;color:var(--sub)}
+.big{font-size:26px;color:var(--lav)}
+.pick{border:1px solid var(--line);border-radius:10px;padding:9px;background:var(--card)}
+</style></head><body><main>
+<h1>도쿄 다이어리</h1><div class="sub">2027년 1월 29일(금)~2월 1일(월), 낢 듀 젼 굥</div>
+<div id="view"></div></main><nav id="nav"></nav>
+<script>
+// [시간, 장소, 이동·메모, 지도검색어]
+const D=[
+["1/29 금",[
+["14:10","나리타공항 T3 도착","입국·수하물 약 1시간","成田空港第3ターミナル"],
+["17:00","신주쿠 그랑벨 호텔","15:15 N'EX(T2역)+택시. N'EX ¥3,330/인. 리무진버스는 ¥3,600, 약 2시간","新宿グランベルホテル"],
+["17:40","규탄노레몬 총본점","도보 15분. 금 21:30까지","新宿焼肉 牛たんの檸檬 総本店"],
+["19:20","GU 히가시구치점","도보 20분 또는 택시","GU ビックカメラ新宿東口"],
+["20:10","몽벨 미나미구치점","도보 10분. 21:00 마감","モンベル新宿南口店"],
+["20:45","GAP Flags","도보 5분. 22:00 마감","GAP 新宿Flags"],
+["21:35","세븐일레븐 2초메 히가시점","택시 5분 또는 도보 20분","セブンイレブン 歌舞伎町2丁目東"],
+["21:50","로손 히가시신주쿠 에키마에","도보 5분, 22:00 호텔","ローソン 都営東新宿駅前"],
+["00:30","돈키호테 신주쿠점","도보 7분, 24시간. 01:30 복귀","ドン・キホーテ新宿店"]]],
+["1/30 토",[
+["10:00","이세탄 신주쿠","09:45 출발, 도보 15분. 2층 비비안 레드라벨","伊勢丹新宿店"],
+["11:20","스트로베리 초코","신주쿠산초메→메이지진구마에 후쿠토신선 약 ¥180","ストロベリーチョコ 原宿"],
+["11:35","AAPE 하라주쿠","도보 3분","AAPE STORE 原宿"],
+["12:00","9090 도쿄점","도보 2분. 토 12:00 오픈","9090 東京店"],
+["12:35","젤라토 피케 카페","도보 5분, 포장","gelato pique cafe 表参道ヒルズ"],
+["13:20","시부야 스트림 점심","긴자선 약 15분","渋谷ストリーム"],
+["14:25","히카리에·스크램블 스퀘어","도보 3~5분","渋谷ヒカリエ"],
+["15:25","로프트 시부야","도보 12분","渋谷ロフト"],
+["16:05","GU 시부야","도보 3분. 16:35 출발","GU 渋谷店"],
+["17:15","저녁 (아자부주반, 식당 미정)","택시 약 25분","麻布十番 ディナー"],
+["18:30","도쿄타워 야경·사진","도보 15분","東京タワー"],
+["19:30","메가 돈키 시부야","택시 약 25분","MEGAドン・キホーテ渋谷本店"],
+["20:50","로손·세븐일레븐","택시 약 25분","ローソン 都営東新宿駅前"],
+["21:30","호텔","도보","新宿グランベルホテル"]]],
+["1/31 일",[
+["06:30","호텔 출발","후쿠토신선(신주쿠산초메)+도보, 약 25분","新宿グランベルホテル"],
+["07:00","바스타 신주쿠 4층","표 현장 구매(¥1,000/인), 07:30 버스","バスタ新宿"],
+["08:30","도쿄 디즈니랜드","개장 시간·티켓은 미리 확인","東京ディズニーランド"],
+["20:40","신주쿠행 버스","20:40·21:00·21:20·21:40·22:00","東京ディズニーランド バスターミナル"],
+["21:40","호텔","바스타에서 도보+지하철 약 25분","新宿グランベルホテル"]]],
+["2/1 월",[
+["06:50","체크아웃","짐은 전날 싸두기","新宿グランベルホテル"],
+["07:15","신주쿠역","도보·지하철 이동 후 N'EX 약 80~90분, ¥3,330/인","新宿駅"],
+["09:15","나리타공항 T3","T2역에서 도보","成田空港第3ターミナル"],
+["11:35","출발","",""]]]];
+D[0][1]=[
+["14:10","나리타공항 T3 도착","입국·수하물 약 1시간","成田空港第3ターミナル"],
+["17:10","신주쿠 그랑벨 호텔","15:15쯤 N'EX(T2역), 신주쿠역에서 도보 약 20분. ¥3,330/인","新宿グランベルホテル"],
+["17:40","규탄노레몬 총본점","도보 약 18분","新宿焼肉 牛たんの檸檬 総本店"],
+["19:20","몽벨 미나미구치점","도보 약 20분","モンベル新宿南口店"],
+["19:55","GAP Flags","도보 5분","GAP 新宿Flags"],
+["20:30","GU 히가시구치점","도보 5분","GU ビックカメラ新宿東口"],
+["21:20","세븐일레븐 또는 로손","도보 약 20분","セブンイレブン 歌舞伎町2丁目東"],
+["21:45","호텔","도보","新宿グランベルホテル"],
+["00:30","돈키호테 신주쿠점","도보 7분, 24시간","ドン・キホーテ新宿店"]];
+D[1][1]=[
+["10:00","이세탄 신주쿠","09:40 출발, 도보 15분","伊勢丹新宿店"],
+["11:00","비비안웨스트우드 레드라벨","도보 10분, 다카시마야 4층. 10:30 오픈","ヴィヴィアン・ウエストウッド レッドレーベル 新宿高島屋"],
+["12:00","코난 다이너 점심","후쿠토신선, 시부야 스트림 4층","名探偵コナンダイナー 渋谷ストリーム"],
+["13:15","시부야 스크램블","도보 5분","渋谷スクランブル交差点"],
+["14:15","9090","14:00 택시(약 10분)","9090 東京店"],
+["14:40","9090girl","도보. 위치는 저장 핀 확인","9090girl 原宿"],
+["14:55","X-girl Store","도보. 위치는 저장 핀 확인","X-girl Store 神宮前"],
+["15:20","랄프 로렌 오모테산도","도보","ラルフローレン 表参道"],
+["15:50","젤라토 피케 카페","도보 5분","gelato pique cafe 表参道ヒルズ"],
+["16:20","시아와세노 팬케이크","도보 3분","幸せのパンケーキ 表参道"],
+["17:30","Aoyama Hutte","도보 10분. 영업일 확인 필요","AOYAMA HUTTE 南青山"],
+["18:15","츠키시마몬자 저녁","긴자선 또는 한조몬선+도보","月島もんじゃ おこげ 渋谷"],
+["19:20","메가 돈키 시부야","도보 2분","MEGAドン・キホーテ渋谷本店"],
+["20:35","도쿄타워 야경 사진","긴자선→아오야마잇초메, 오에도선→아카바네바시","東京タワー"],
+["21:30","로손·세븐일레븐","오에도선→히가시신주쿠","ローソン 都営東新宿駅前"],
+["21:45","호텔","도보","新宿グランベルホテル"]];
+D[0][1].splice(6,2,
+["21:15","세븐일레븐 2초메 히가시점","GU에서 도보 약 20분, 호텔 가는 길","セブンイレブン 歌舞伎町2丁目東"],
+["21:40","호텔","도보 3분","新宿グランベルホテル"]);
+D[1][1].splice(4,99,
+["14:10","키디랜드 하라주쿠","14:00 스크램블에서 택시","キデイランド原宿店"],
+["14:55","9090","도보 5분","9090 東京店"],
+["15:20","9090girl","도보. 저장 핀 확인","9090girl 原宿"],
+["15:35","X-girl Store","도보. 저장 핀 확인","X-girl Store 神宮前"],
+["15:55","랄프 로렌 오모테산도","도보","ラルフローレン 表参道"],
+["16:20","젤라토 피케 카페","도보 5분","gelato pique cafe 表参道ヒルズ"],
+["16:50","시아와세노 팬케이크","도보 3분","幸せのパンケーキ 表参道"],
+["17:50","Aoyama Hutte","도보 10분. 영업일 확인 필요","AOYAMA HUTTE 南青山"],
+["18:40","츠키시마몬자 오코게 시부야","지하철+도보","月島もんじゃ おこげ 渋谷"],
+["20:30","호텔","19:50 출발, 후쿠토신선. 가는 길 편의점","新宿グランベルホテル"]);
+D[2][1]=[["10:10","호텔 출발","오에도선 히가시신주쿠→츠키지시조, 약 45분","新宿グランベルホテル"],["11:00","호카이 반야 점심","일요일은 14:00 마감","北海番屋 築地"],["12:30","긴자식스","도보 약 15분","GINZA SIX"],["14:30","긴자 로프트","도보 약 10분. 일요일 20:00까지","銀座ロフト"],["17:30","도쿄타워 야경 사진","긴자→가미야초 히비야선+도보, 약 25분","東京タワー"],["19:00","호텔 방면","오에도선 아카바네바시→히가시신주쿠. 저녁 미정","新宿グランベルホテル"]];
+D[0][1].splice(1,1,["17:10","신주쿠 그랑벨 호텔","15:30쯤 스카이라이너(T2역)→닛포리, JR 야마노테선→신오쿠보, 도보 약 12분","新宿グランベルホテル"]);
+D[1][1].splice(2,99,
+["12:05","시부야 스크램블","후쿠토신선으로 이동","渋谷スクランブル交差点"],
+["13:00","코난 다이너 (예약)","도보 5분, 시부야 스트림 4층","名探偵コナンダイナー 渋谷ストリーム"],
+["14:25","키디랜드 하라주쿠","14:15쯤 택시","キデイランド原宿店"],
+["15:05","9090","도보 5분","9090 東京店"],
+["15:30","9090girl","도보. 저장 핀 확인","9090girl 原宿"],
+["15:45","X-girl Store","도보. 저장 핀 확인","X-girl Store 神宮前"],
+["16:05","랄프 로렌 오모테산도","도보","ラルフローレン 表参道"],
+["16:30","젤라토 피케 카페","도보 5분","gelato pique cafe 表参道ヒルズ"],
+["17:00","시아와세노 팬케이크","도보 3분","幸せのパンケーキ 表参道"],
+["18:00","Aoyama Hutte","도보 10분. 영업일 확인 필요","AOYAMA HUTTE 南青山"],
+["18:45","츠키시마몬자 오코게 시부야","지하철+도보","月島もんじゃ おこげ 渋谷"],
+["20:35","호텔","19:55 출발, 후쿠토신선. 가는 길 편의점","新宿グランベルホテル"]);
+D[2][1]=[["10:10","호텔 출발","오에도선 히가시신주쿠→츠키지시조, 약 45분","新宿グランベルホテル"],["11:00","호카이반야 점심","일요일은 14:00 마감","北海番屋 築地"],["12:15","세이코하우스 시계탑","도보 약 15분, 긴자 4초메 교차로","SEIKO HOUSE GINZA"],["12:30","무인양품 긴자","도보 3분","無印良品 銀座"],["13:45","긴자 로프트","도보 약 5분","銀座ロフト"],["15:00","긴자식스","도보 약 10분. 못 간 곳이 있으면 여기 뒤에 추가","GINZA SIX"],["17:30","도쿄타워 야경 사진","긴자→가미야초 히비야선+도보, 약 25분","東京タワー"],["19:00","호텔 방면","오에도선 아카바네바시→히가시신주쿠. 저녁 미정","新宿グランベルホテル"]];
+D[3][1]=[["06:45","체크아웃","짐은 전날 싸두기","新宿グランベルホテル"],["07:00","벤 탑승 (예상)","픽업 시각은 업체에 확인","新宿グランベルホテル"],["08:30","나리타공항 T3 도착","벤 도착 요청 시각","成田空港第3ターミナル"],["11:35","7C1102 출발","",""]];
+D[1][1].splice(9,99,
+["16:30","AMORE Vintage AOYAMA","도보 약 5분, 2층. 줄 서면 늘어날 수 있음","AMORE Vintage AOYAMA"],
+["17:10","젤라토 피케 카페","도보 3분","gelato pique cafe 表参道ヒルズ"],
+["17:40","시아와세노 팬케이크","도보 3분","幸せのパンケーキ 表参道"],
+["18:35","Aoyama Hutte","도보 10분. 영업시간 확인 필요","AOYAMA HUTTE 南青山"],
+["19:20","츠키시마몬자 오코게 시부야","지하철+도보","月島もんじゃ おこげ 渋谷"],
+["21:10","호텔","20:30 출발, 후쿠토신선. 가는 길 편의점","新宿グランベルホテル"]);
+D[1][1].splice(9,99,
+["16:20","BAPE STORE 하라주쿠","도보 약 3분","BAPE STORE 原宿"],
+["16:45","AMORE Vintage AOYAMA","도보 약 5분, 2층","AMORE Vintage AOYAMA"],
+["17:25","젤라토 피케 카페","도보 3분","gelato pique cafe 表参道ヒルズ"],
+["17:55","시아와세노 팬케이크","도보 3분","幸せのパンケーキ 表参道"],
+["18:50","Aoyama Hutte","도보 10분. 영업시간 확인 필요","AOYAMA HUTTE 南青山"],
+["19:35","츠키시마몬자 오코게 시부야","지하철+도보","月島もんじゃ おこげ 渋谷"],
+["21:25","호텔","20:45 출발, 후쿠토신선. 가는 길 편의점","新宿グランベルホテル"]);
+D[1][1].splice(2,1,
+["12:05","Standard Products 시부야","후쿠토신선으로 이동, 마크시티 1층","Standard Products 渋谷マークシティ"],
+["12:35","시부야 스크램블","도보 3분","渋谷スクランブル交差点"]);
+D[2][1].splice(5,1,
+["14:40","BAPE 긴자","도보 약 3분. 입장 대기가 있을 수 있음","BAPE 銀座2-6-5"],
+["15:20","긴자식스","도보 약 10분. 못 간 곳이 있으면 여기 뒤에 추가","GINZA SIX"]);
+D[1][1].splice(5,99,
+["14:30","Aoyama Hutte","14:15쯤 택시. 영업일 확인 필요","AOYAMA HUTTE 南青山"],
+["15:10","젤라토 피케 카페","도보 약 10분","gelato pique cafe 表参道ヒルズ"],
+["15:35","AMORE Vintage AOYAMA","도보 3분, 2층","AMORE Vintage AOYAMA"],
+["16:05","BAPE STORE 하라주쿠","도보 5분","BAPE STORE 原宿"],
+["16:30","랄프 로렌 오모테산도","도보 3분","ラルフローレン 表参道"],
+["16:50","9090 · 9090girl · X-girl","도보. 저장 핀 확인","9090 東京店"],
+["17:55","키디랜드 하라주쿠","도보 5분","キデイランド原宿店"],
+["19:10","츠키시마몬자 오코게 시부야","메이지진구마에→시부야 후쿠토신선","月島もんじゃ おこげ 渋谷"],
+["21:00","호텔","20:20 출발, 후쿠토신선. 가는 길 편의점","新宿グランベルホテル"]);
+D[2][1].splice(6,3,
+["15:10","시아와세노 팬케이크 긴자","도보 약 7분. 예약 추천, 긴자 5-8-5 7층","幸せのパンケーキ 銀座店"],
+["16:30","긴자식스","도보 3분","GINZA SIX"],
+["18:00","도쿄타워 야경 사진","긴자→가미야초 히비야선+도보, 약 25분","東京タワー"],
+["19:30","호텔 방면","오에도선 아카바네바시→히가시신주쿠. 저녁 미정","新宿グランベルホテル"]);
+D[0][1].splice(1,7,
+["15:30","리무진버스 탑승 (T3)","도큐 가부키초타워행, ¥3,600. 예약 추천. 놓치면 17:00","成田空港第3ターミナル"],
+["17:40","신주쿠 그랑벨 호텔","가부키초타워에서 도보 약 7분","新宿グランベルホテル"],
+["18:05","규탄노레몬 총본점","도보 약 18분","新宿焼肉 牛たんの檸檬 総本店"],
+["19:35","몽벨 미나미구치점","도보 약 20분. 21:00 마감","モンベル新宿南口店"],
+["20:05","GAP Flags","도보 5분","GAP 新宿Flags"],
+["20:35","GU 히가시구치점","도보 5분","GU ビックカメラ新宿東口"],
+["21:20","세븐일레븐 2초메 히가시점","도보 약 20분. 21:45 호텔","セブンイレブン 歌舞伎町2丁目東"]);
+D[0][1].splice(1,7,
+["15:30","스카이라이너 (공항접2빌딩역)","T3에서 T2역까지 도보 10~15분. ¥2,580 (온라인 ¥2,310)","空港第2ビル駅"],
+["16:20","게이세이우에노역 → 우에노오카치마치역","도보 약 5~10분","上野御徒町駅"],
+["16:35","오에도선 탑승","이이다바시 방면 → 히가시신주쿠, 약 20분, 약 ¥220","東新宿駅 A1出口"],
+["17:10","신주쿠 그랑벨 호텔","히가시신주쿠역 A1 출구에서 도보 약 5분","新宿グランベルホテル"],
+["17:40","규탄노레몬 총본점","도보 약 18분","新宿焼肉 牛たんの檸檬 総本店"],
+["19:20","몽벨 미나미구치점","도보 약 20분. 21:00 마감","モンベル新宿南口店"],
+["19:55","GAP Flags","도보 5분","GAP 新宿Flags"],
+["20:30","GU 히가시구치점","도보 5분","GU ビックカメラ新宿東口"],
+["21:15","세븐일레븐 2초메 히가시점","도보 약 20분. 21:40 호텔","セブンイレブン 歌舞伎町2丁目東"]);
+const P=["낢","듀","젼","굥"],T=["일정","구매","정산","준비","티켓"];
+let S={tab:0,day:0,who:0,rate:900,buy:[[],[],[],[]],dep:[],exp:[],chk:{},memo:""};
+try{Object.assign(S,JSON.parse(localStorage.getItem("tokyo")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("tokyo",JSON.stringify(S));return true}catch(e){return false}};
+const $=i=>document.getElementById(i),y=n=>"¥"+Math.round(n).toLocaleString(),
+esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),
+chips=(a,k)=>`<div class="chips">${a.map((t,i)=>`<button class="${S[k]==i?"on":""}" onclick="set('${k}',${i})">${t}</button>`).join("")}</div>`,
+checks=a=>a.map(t=>`<label class="row ${S.chk[t]?"done":""}"><input type="checkbox" ${S.chk[t]?"checked":""} onchange="S.chk['${t}']=this.checked;draw()"><span>${t}</span></label>`).join("");
+function set(k,v){S[k]=v;draw()}
+const V=[
+()=>chips(D.map(d=>d[0]),"day")+`<div class="card">${D[S.day][1].map(([t,n,m,q])=>`<div class="stop"><b>${t}</b><div><b>${n}</b><br><small>${m}</small>${q?`<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}">지도 보기</a>`:""}</div></div>`).join("")}</div><small>이동 시간은 추정치예요. 영업시간·시간표는 출발 전에 다시 확인하세요.</small>`,
+()=>`${buyTop()}<div class="row"><input id="bn" placeholder="상품명"><input id="bp" type="number" placeholder="엔"></div><div class="row"><input id="bs" placeholder="판매처 (예: 키디랜드)"></div><div class="row"><input id="bf" type="file" accept="image/*" aria-label="상품 사진"><button class="go" onclick="addBuy()">담기</button></div><div id="msg" class="sub"></div>
+<div class="card">${S.buy[0].map((x,i)=>`<div class="row ${x.d?"done":""}"><input type="checkbox" aria-label="구매 완료" ${x.d?"checked":""} onchange="S.buy[0][${i}].d=this.checked;draw()"><span>${esc(x.n)}<br><small>${y(x.p||0)}, ${won(x.p||0)}</small><br><input placeholder="판매처" aria-label="판매처" value="${esc(x.s||"")}" style="width:100%;padding:5px" onchange="S.buy[0][${i}].s=this.value;save()"></span>${x.img&&x.img.startsWith("data:image/")?`<img src="${esc(x.img)}" alt="첨부 사진" onclick="zoom(this.src)" style="width:56px;height:56px;object-fit:cover;border-radius:8px">`:""}<label class="pick">사진<input type="file" accept="image/*" hidden onchange="pic(${i},this.files[0])"></label><button onclick="S.buy[0].splice(${i},1);draw()">삭제</button></div>`).join("")||"살 물건을 위에서 담아 주세요."}</div>
+`,
+()=>{const inn=S.dep.reduce((a,b)=>a+b,0),out=S.exp.reduce((a,x)=>a+x.p,0);
+return `<div class="card">남은 공통비<div class="big">${y(inn-out)}</div><small>입금 ${y(inn)}, 지출 ${y(out)}, 1인당 사용 ${y(out/4)}</small><br>${["식비","교통비","기타"].map(c=>c+" "+y(S.exp.filter(x=>x.c==c).reduce((a,x)=>a+x.p,0))).join(" / ")}</div>
+<div class="row"><input id="dp" type="number" placeholder="입금 총액(엔)"><button onclick="const v=+$('dp').value;if(v){S.dep.push(v);draw()}">예산 추가</button></div>
+<div class="row"><select id="ec"><option>식비<option>교통비<option>기타</select><input id="en" placeholder="내용"><input id="ep" type="number" placeholder="엔"></div><button class="go" onclick="addExp()">지출 기록</button>
+<div class="card">${S.exp.map((x,i)=>`<div class="row"><span>${x.c} ${esc(x.n)}</span><b>${y(x.p)}</b><button onclick="S.exp.splice(${i},1);draw()">삭제</button></div>`).join("")||"아직 지출이 없어요."}</div>`},
+()=>`<h2>준비물</h2><div class="card">${checks(["여권","유심·eSIM","보조배터리·충전기","돼지코(110V)"])}</div><h2>메모</h2><textarea style="width:100%;height:120px;font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px" onchange="S.memo=this.value;save()">${esc(S.memo)}</textarea>`,
+()=>`<h2>항공·숙소</h2><div class="card">가는 편 7C1129: 1/29 인천 T1 11:30 → 나리타 T3 14:10<br>오는 편 7C1102: 2/1 나리타 T3 11:35 출발<br>숙소: 신주쿠 그랑벨 호텔</div><small>예약번호와 QR은 이 페이지에 넣지 않았어요. 각자 휴대폰 지갑이나 사진첩에 저장해 주세요.</small>`];
+function addBuy(){const n=$("bn").value.trim();if(!n)return say("상품명을 입력해 주세요.");const x={n,p:+$("bp").value||0,s:$("bs").value.trim()},f=$("bf").files[0],done=()=>{S.buy[0].push(x);if(save())draw();else{S.buy[0].pop();say("저장 공간이 부족해요.")}};if(!f)return done();const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);x.img=c.toDataURL("image/jpeg",.6);done()};im.onerror=()=>say("이 사진은 열 수 없어요.");im.src=u}
+const won=n=>Math.round(n*S.rate/100).toLocaleString()+"원";
+function buyTop(){const sum=f=>S.buy[0].filter(f).reduce((a,x)=>a+(x.p||0),0),all=sum(x=>1),got=sum(x=>x.d);return `<div class="card"><div class="row"><span>100엔당 원</span><input type="number" value="${S.rate}" onchange="set('rate',+this.value)"></div>담은 금액 <b>${y(all)}</b> (${won(all)})</div>`}
+const say=t=>{const m=$("msg");if(m)m.textContent=t};
+function pic(i,f){if(!f)return;const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);const x=S.buy[0][i],old=x.img;x.img=c.toDataURL("image/jpeg",.6);if(save())draw();else{x.img=old;say("저장 공간이 부족해요. 사진을 저장하지 못했어요.")}};im.onerror=()=>say("이 사진은 열 수 없어요.");im.src=u}
+function zoom(src){const d=document.createElement("div"),im=new Image();d.style.cssText="position:fixed;inset:0;background:#000d;display:flex;align-items:center;justify-content:center;z-index:9";im.src=src;im.style.cssText="max-width:94%;max-height:90%";d.onclick=()=>d.remove();d.append(im);document.body.append(d)}
+function backup(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="tokyo-backup.json";a.click()}
+function restore(f){if(!f)return;f.text().then(t=>{const o=JSON.parse(t),have=new Set(S.buy[0].map(x=>x.n));for(const x of (o.buy||[]).flat())if(!have.has(x.n))S.buy[0].push(x);if(!S.dep.length&&!S.exp.length){S.dep=o.dep||[];S.exp=o.exp||[]}draw()}).catch(()=>say("백업 파일을 읽지 못했어요."))}
+function addExp(){const p=+$("ep").value;if(p){S.exp.push({c:$("ec").value,n:$("en").value,p});draw()}}
+S.who=0;S.buy=[S.buy.flat()];
+function draw(){save();$("view").innerHTML=V[S.tab]();$("nav").innerHTML=T.map((t,i)=>`<button class="${S.tab==i?"on":""}" onclick="set('tab',${i});scrollTo(0,0)">${t}</button>`).join("")}
+draw();
+</script></body></html>
